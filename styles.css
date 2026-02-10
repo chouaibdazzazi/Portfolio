@@ -1,0 +1,193 @@
+/* Variables pour gérer les couleurs facilement */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --primary: #2563eb;
+    --nav-bg: rgba(255, 255, 255, 0.9);
+    --card-bg: #f9f9f9;
+    --transition: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --text-color: #f8fafc;
+    --nav-bg: rgba(15, 23, 42, 0.9);
+    --card-bg: #1e293b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: var(--transition);
+}
+
+/* Navbar Horizontale */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.nav-content {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { font-size: 1.5rem; font-weight: 800; color: var(--text-color); }
+.logo span { color: var(--primary); }
+
+.nav-links { display: flex; align-items: center; list-style: none; gap: 20px; }
+.nav-links a { text-decoration: none; color: var(--text-color); font-weight: 500; transition: var(--transition); }
+.nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+.contact-btn {
+    background: var(--primary);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+}
+
+/* Sections */
+section { padding: 100px 20px; max-width: 1100px; margin: 0 auto; }
+h2 { font-size: 2.5rem; margin-bottom: 40px; text-align: center; }
+
+/* Hero Section */
+.hero { height: 100vh; display: flex; align-items: center; text-align: center; }
+.hero h1 span { color: var(--primary); }
+.btn-main {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: transform 0.2s;
+}
+
+/* Projets Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Compétences */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+.skill-badge {
+    background: var(--primary);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+}
+
+/* Dark Mode Toggle */
+#theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.4rem;
+}
+[data-theme="dark"] .sun { display: inline; }
+[data-theme="dark"] .moon { display: none; }
+.sun { display: none; }
+
+/* Formulaire */
+#contact-form { display: flex; flex-direction: column; gap: 15px; max-width: 500px; margin: 0 auto; }
+input, textarea { padding: 12px; border: 1px solid #ccc; border-radius: 5px; background: var(--card-bg); color: var(--text-color); }
+/* Container de la section Profil */
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px; /* L'espace (marge) entre le texte et la photo */
+    width: 100%;
+}
+
+.hero-text {
+    flex: 1;
+    text-align: left; /* On aligne le texte à gauche maintenant */
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* Style de la photo */
+.hero-image img {
+    width: 300px; /* Taille de la photo */
+    height: 300px;
+    object-fit: cover; /* Pour ne pas déformer l'image */
+    border-radius: 50%; /* Rend la photo bien ronde */
+    border: 5px solid var(--primary); /* Un petit contour de couleur */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.hero-image img:hover {
+    transform: scale(1.05); /* Effet zoom au survol */
+}
+
+/* Responsive : sur mobile, on met la photo au-dessus du texte */
+@media (max-width: 768px) {
+    .hero-container {
+        flex-direction: column-reverse; /* Photo en haut, texte en bas */
+        text-align: center;
+    }
+    .hero-text {
+        text-align: center;
+    }
+    .hero-image img {
+        width: 200px;
+        height: 200px;
+    }
+}
+/* Style pour l'effet de vague (Ripple) */
+.btn-animate {
+    position: relative;
+    overflow: hidden; /* Important pour contenir la vague */
+    display: inline-block;
+    transition: transform 0.2s ease-out; /* Pour l'effet magnétique doux */
+}
+
+.ripple {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    border-radius: 50%;
+    animation: ripple-animation 0.6s linear;
+}
+
+@keyframes ripple-animation {
+    from { width: 0; height: 0; opacity: 0.5; }
+    to { width: 500px; height: 500px; opacity: 0; }
+}

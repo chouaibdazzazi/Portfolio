@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio | Développeur</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo"><a href="index.html">DAZZAZI <span>Chouaib</span></a></div>
+            <ul class="nav-links">
+                <li><a href="#profil" class="active">Profil</a></li>
+                <li><a href="#formation">Formation</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#contact" class="contact-btn">Contact</a></li>
+                <li>
+                    <button id="theme-toggle" title="Changer de mode">
+                        <span class="sun">☀️</span>
+                        <span class="moon">🌙</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+   <section id="profil" class="hero">
+    <div class="hero-container">
+        <div class="hero-text">
+            <h1>Bonjour, je suis <span>DAZZAZI Couaib</span></h1>
+            <p>Titulaire de diplôme en développement full-stack, cherche activement des opportunités pour appliquer ses compétences techniques. Passionné d'innovation numérique et d'amélioration de l'expérience utilisateur, je suis prêt à contribuer efficacement et à approfondir mes connaissances dans des projets tangibles. </p>
+             <div class="hero-btns">
+                 <a href="#projets" class="btn-main btn-animate">Voir mes projets</a>
+                 <a href="#contact" class="btn-secondary btn-animate">Me contacter</a>
+             </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="image-border">
+                <img src="ma-photo.jpg" alt="Photo de profil">
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="formation">
+        <h2>Formation</h2>
+        <div class="timeline">
+            <div class="time-item">
+                <h3>Diplôme / Ecole</h3>
+                <span class="date">2022 - 2024</span>
+                <p>Description courte de ce que tu as appris.</p>
+            </div>
+            <div class="time-item">
+                <h3>Certification Spécialisée</h3>
+                <span class="date">2021</span>
+                <p>Focus sur une technologie spécifique.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projets">
+        <h2>Mes Projets</h2>
+        <div class="projects-grid">
+            <div class="card">
+                <h3>Projet 1</h3>
+                <p>Application de gestion réalisée en JS.</p>
+                <a href="#">Voir plus</a>
+            </div>
+            <div class="card">
+                <h3>Projet 2</h3>
+                <p>Site E-commerce moderne.</p>
+                <a href="#">Voir plus</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="competences">
+        <h2>Compétences</h2>
+        <div class="skills-container">
+            <div class="skill-badge">HTML5</div>
+            <div class="skill-badge">CSS3</div>
+            <div class="skill-badge">JavaScript</div>
+            <div class="skill-badge">React</div>
+            <div class="skill-badge">Git</div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <form id="contact-form">
+            <input type="text" placeholder="Nom" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Votre message" required></textarea>
+            <button type="submit" class="btn-main">Envoyer</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 - Créé avec passion par Ton Nom</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
